@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Americanas - Loja Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho, Menu, Banner e Produtos (mesmo de antes) -->
+    <header>
+        <div class="top-bar">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_americanas.png" alt="americanas">
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Busque por produtos..." onkeyup="filterProducts()">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="actions">
+                <a onclick="showLogin()"><i class="fas fa-user"></i> Entrar</a>
+                <a onclick="showFavorites()"><i class="fas fa-heart"></i> Favoritos</a>
+                <a onclick="showCart()"><i class="fas fa-shopping-cart"></i> Carrinho (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="menu" id="menu">
+            <a onclick="filterByCategory('all')" class="active">Ofertas do Dia</a>
+            <a onclick="filterByCategory('celular')">Celulares</a>
+            <a onclick="filterByCategory('eletronico')">Eletrônicos</a>
+            <a onclick="filterByCategory('moda')">Moda</a>
+            <a onclick="filterByCategory('casa')">Casa e Decoração</a>
+            <a onclick="filterByCategory('beleza')">Beleza e Perfumaria</a>
+            <a onclick="filterByCategory('eletro')">Eletrodomésticos</a>
+            <a onclick="filterByCategory('esporte')">Esporte e Lazer</a>
+        </div>
+    </nav>
+
+    <div class="banner">BLACK FRIDAY 2026 - Até 80% OFF!</div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2 id="section-title">Ofertas Imperdíveis</h2>
+            <span class="view-all" onclick="showAllOffers()">Ver todas →</span>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+    </div>
+
+    <!-- Modais de Carrinho e Favoritos -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Carrinho</h3>
+                <span onclick="hideCart()" style="cursor:pointer;font-size:28px;">×</span>
+            </div>
+            <div id="cart-items" style="padding:24px; max-height:420px; overflow:auto;"></div>
+            <div style="padding:20px 24px; border-top:1px solid #eee; font-size:19px;">
+                Total: R$ <strong id="cart-total">0,00</strong>
+            </div>
+            <div style="padding:20px 24px; text-align:center;">
+                <button onclick="checkout()" style="background:var(--laranja); color:white; border:none; padding:16px 60px; border-radius:50px; font-size:16.5px; font-weight:600; width:100%;">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Meus Favoritos</h3>
+                <span onclick="hideFavorites()" style="cursor:pointer;font-size:28px;">×</span>
+            </div>
+            <div id="favorites-items" style="padding:24px;"></div>
+        </div>
+    </div>
+
+    <footer>Trabalho feito por: Juan Miranda e João Gabriel - SENAI</footer>
+
+    <!-- Scripts externos -->
+    <script src="js/data.js"></script>
+    <script src="js/service.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
